@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Sello de Crisis de Gobierno">
+  <defs>
+    <linearGradient id="a" x1="20" x2="138" y1="24" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2dd4bf"/>
+      <stop offset=".55" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="32" fill="#111827"/>
+  <circle cx="80" cy="80" r="55" fill="none" stroke="url(#a)" stroke-width="8"/>
+  <path fill="#f8fafc" d="M45 74h70v11H45zM52 93h56v11H52zM59 112h42v11H59z"/>
+  <path fill="url(#a)" d="M39 61 80 34l41 27v7H39z"/>
+  <path fill="#111827" d="M62 67h10v41H62zM77 67h10v41H77zM92 67h10v41H92z"/>
+</svg>

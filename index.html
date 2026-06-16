@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Crisis de Gobierno</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css?v=8" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="screen-home" class="screen screen-active home-screen" aria-labelledby="home-title">
+        <div class="brand-lockup">
+          <div class="cover-card">
+            <img src="assets/government-seal.svg" alt="" class="seal" />
+            <p class="eyebrow">Juego tactico politico</p>
+            <h1 id="home-title">Crisis de Gobierno</h1>
+            <p class="home-copy">Sobrevive a una legislatura con pactos imposibles, titulares feroces y una mano que siempre obliga a elegir.</p>
+            <div class="record-strip" aria-live="polite">
+              <span>Mejor mandato</span>
+              <strong id="best-record">Sin datos</strong>
+            </div>
+          </div>
+        </div>
+
+        <nav class="menu-stack" aria-label="Menu principal">
+          <button class="primary-action" data-screen="level">Jugar</button>
+          <button class="secondary-action" data-screen="about">Acerca de</button>
+          <button class="secondary-action" id="share-button">Compartir</button>
+        </nav>
+      </section>
+
+      <section id="screen-level" class="screen" aria-labelledby="level-title">
+        <header class="screen-header">
+          <button class="icon-button" data-screen="home" aria-label="Volver">‹</button>
+          <div>
+            <p class="eyebrow">Configura la legislatura</p>
+            <h2 id="level-title">Elige nivel</h2>
+          </div>
+        </header>
+
+        <div class="level-list">
+          <button class="level-card" data-difficulty="easy">
+            <span>Autonomia comoda</span>
+            <strong>Facil</strong>
+            <small>10 turnos, mano amplia y popularidad inicial positiva.</small>
+          </button>
+          <button class="level-card" data-difficulty="normal">
+            <span>Mayoría inquieta</span>
+            <strong>Normal</strong>
+            <small>8 turnos, equilibrio fragil y eventos variados.</small>
+          </button>
+          <button class="level-card" data-difficulty="hard">
+            <span>Parlamento roto</span>
+            <strong>Dificil</strong>
+            <small>7 turnos, peor salida y mas presion de eventos raros.</small>
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-about" class="screen" aria-labelledby="about-title">
+        <header class="screen-header">
+          <button class="icon-button" data-screen="home" aria-label="Volver">‹</button>
+          <div>
+            <p class="eyebrow">Acerca de</p>
+            <h2 id="about-title">Gobernar es elegir el mal menor</h2>
+          </div>
+        </header>
+        <div class="about-panel">
+          <p>En cada turno se revela un evento, robas una carta y debes jugar una accion. La popularidad queda limitada entre -10 y 10.</p>
+          <p>Ganas si sobrevives hasta agotar el contador de legislatura con popularidad positiva.</p>
+          <p>Algunos eventos bloquean etiquetas, congelan turnos o encarecen medidas. Lee el panel central antes de tocar una carta.</p>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen game-screen" aria-labelledby="game-title">
+        <header class="game-topbar">
+          <button class="icon-button" id="quit-button" aria-label="Salir">‹</button>
+          <div class="status-block">
+            <span>Popularidad</span>
+            <strong id="popularity-value">0</strong>
+            <div class="mini-meter popularity-meter"><div id="popularity-fill"></div></div>
+          </div>
+          <div class="status-block">
+            <span>Turnos</span>
+            <strong id="turn-value">0</strong>
+          </div>
+        </header>
+
+        <section class="mandate-strip">
+          <div>
+            <span id="difficulty-label">Normal</span>
+            <strong id="phase-label">Turno del gobierno</strong>
+          </div>
+          <button class="mini-button" id="restart-ingame-button">Reiniciar</button>
+        </section>
+
+        <section class="table-zone">
+          <section class="event-panel" aria-live="polite">
+            <div class="panel-title-row">
+              <p class="eyebrow">Evento</p>
+              <span id="event-rarity" class="rarity-pill">Comun</span>
+            </div>
+            <div class="event-art" aria-hidden="true">
+              <span id="event-suit" class="suit-badge">GOB</span>
+            </div>
+            <h2 id="game-title">Esperando investidura</h2>
+            <p id="event-description">Selecciona un nivel para iniciar la partida.</p>
+            <div id="event-impact" class="impact-summary"></div>
+            <div id="active-rules" class="rule-stack compact-rules"></div>
+          </section>
+        </section>
+
+        <section class="hand-section" aria-labelledby="hand-title">
+          <div class="section-title-row">
+            <h3 id="hand-title">Mano</h3>
+            <span id="deck-count">Mazo 0</span>
+          </div>
+          <div id="hand-grid" class="hand-grid"></div>
+        </section>
+
+        <section class="log-panel" aria-live="polite">
+          <h3>Consejo de ministros</h3>
+          <ul id="log-list"></ul>
+        </section>
+      </section>
+
+      <dialog id="result-dialog" class="result-dialog">
+        <div class="result-content">
+          <p id="result-kicker" class="eyebrow">Fin de partida</p>
+          <h2 id="result-title">Resultado</h2>
+          <p id="result-copy"></p>
+          <div class="dialog-actions">
+            <button class="primary-action" id="restart-button">Nueva partida</button>
+            <button class="secondary-action" data-screen="home">Menu</button>
+          </div>
+        </div>
+      </dialog>
+      <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+    </main>
+
+    <script type="module" src="app.js?v=8"></script>
+  </body>
+</html>

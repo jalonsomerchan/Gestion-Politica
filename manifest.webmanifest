@@ -1,0 +1,18 @@
+{
+  "name": "Crisis de Gobierno",
+  "short_name": "Crisis",
+  "description": "Juego tactico de cartas politicas para movil.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0b1020",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/government-seal.svg",
+      "sizes": "160x160",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,62 +1,902 @@
 [
-    {
-        "id": "evt_001",
-        "name": "Crisis de los Precios",
-        "description": "La inflación dispara el descontento social.",
-        "immediateImpact": -3,
-        "ruleChange": null,
-        "rarity": "common"
+  {
+    "id": "evt_001",
+    "name": "Crisis de los Precios",
+    "description": "La inflación dispara el descontento social.",
+    "immediateImpact": -3,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 6
+  },
+  {
+    "id": "evt_002",
+    "name": "Semana de la Unidad",
+    "description": "Un consenso nacional mejora el clima político.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_003",
+    "name": "Filtración en Redes",
+    "description": "Un audio comprometedor circula en internet.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "media",
+      "duration": 1
     },
-    {
-        "id": "evt_002",
-        "name": "Semana de la Unidad",
-        "description": "Un consenso nacional mejora el clima político.",
-        "immediateImpact": 2,
-        "ruleChange": null,
-        "rarity": "rare"
+    "rarity": "uncommon",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_004",
+    "name": "Cierre de Presupuestos",
+    "description": "Hay que apretarse el cinturón.",
+    "immediateImpact": -1,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "economy",
+      "duration": 2
     },
-    {
-        "id": "evt_003",
-        "name": "Filtración en Redes",
-        "description": "Un audio comprometedor circula en internet.",
-        "immediateImpact": -2,
-        "ruleChange": {
-            "type": "block_action",
-            "target": "media",
-            "duration": 1
-        },
-        "rarity": "uncommon"
+    "rarity": "uncommon",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_005",
+    "name": "Evento Internacional",
+    "description": "Una cumbre exitosa te pone en el foco mundial.",
+    "immediateImpact": 3,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_006",
+    "name": "Huelga General",
+    "description": "Todo se paraliza, la gestión es imposible.",
+    "immediateImpact": -4,
+    "ruleChange": {
+      "type": "freeze_turns",
+      "target": "all",
+      "duration": 1
     },
-    {
-        "id": "evt_004",
-        "name": "Cierre de Presupuestos",
-        "description": "Hay que apretarse el cinturón.",
-        "immediateImpact": -1,
-        "ruleChange": {
-            "type": "double_cost",
-            "target": "economy",
-            "duration": 2
-        },
-        "rarity": "uncommon"
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_007",
+    "name": "Datos de Empleo Favorables",
+    "description": "La creacion de empleo amortigua el ruido parlamentario.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_008",
+    "name": "Caso Judicial Abierto",
+    "description": "Un juzgado llama a declarar a un cargo de confianza.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "justice",
+      "duration": 1
     },
-    {
-        "id": "evt_005",
-        "name": "Evento Internacional",
-        "description": "Una cumbre exitosa te pone en el foco mundial.",
-        "immediateImpact": 3,
-        "ruleChange": null,
-        "rarity": "rare"
+    "rarity": "uncommon",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_009",
+    "name": "Rebelion de Socios",
+    "description": "Los aliados amenazan con tumbar la agenda legislativa.",
+    "immediateImpact": -1,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "politics",
+      "duration": 1
     },
-    {
-        "id": "evt_006",
-        "name": "Huelga General",
-        "description": "Todo se paraliza, la gestión es imposible.",
-        "immediateImpact": -4,
-        "ruleChange": {
-            "type": "freeze_turns",
-            "target": "all",
-            "duration": 1
-        },
-        "rarity": "rare"
-    }
+    "rarity": "uncommon",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_010",
+    "name": "Debate Ganado",
+    "description": "Un cara a cara ordenado refuerza tu autoridad.",
+    "immediateImpact": 3,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_011",
+    "name": "Emergencia Climática",
+    "description": "La gestion de recursos se complica durante varios dias.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "social",
+      "duration": 2
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_012",
+    "name": "Encuesta Sorpresa",
+    "description": "Los sondeos te colocan por encima de lo previsto.",
+    "immediateImpact": 1,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 6
+  },
+  {
+    "id": "evt_013",
+    "name": "Portada Hostil",
+    "description": "La prensa abre con una crisis interna del gabinete.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "media",
+      "duration": 2
+    },
+    "rarity": "uncommon",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_014",
+    "name": "Cumbre Territorial",
+    "description": "Los gobiernos regionales aceptan una fotografia conjunta.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_015",
+    "name": "Mocion Fantasma",
+    "description": "La oposicion tantea apoyos y paraliza cualquier calculo.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "freeze_turns",
+      "target": "all",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_016",
+    "name": "Error en Directo",
+    "description": "Una frase torpe domina todos los informativos.",
+    "immediateImpact": -2,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_017",
+    "name": "Oposición Dividida",
+    "description": "Tus rivales se contradicen y te dan oxigeno.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_018",
+    "name": "Escandalo de Contratacion",
+    "description": "Una adjudicacion sospechosa reabre viejas heridas.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "justice",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_019",
+    "name": "Buenas Cifras de Turismo",
+    "description": "La temporada salva titulares y empleo temporal.",
+    "immediateImpact": 1,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 6
+  },
+  {
+    "id": "evt_020",
+    "name": "Tension Territorial",
+    "description": "Una comunidad amenaza con romper la coordinacion.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "politics",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_021",
+    "name": "Sentencia Favorable",
+    "description": "Un tribunal avala una decision que parecia perdida.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_022",
+    "name": "Fuga de Votos",
+    "description": "Una encuesta interna detecta desmovilizacion.",
+    "immediateImpact": -2,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_023",
+    "name": "Crisis Energética",
+    "description": "Sube la factura y cualquier medida economica duele mas.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "economy",
+      "duration": 2
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_024",
+    "name": "Apoyo de Intelectuales",
+    "description": "Un manifiesto inesperado ordena parte del debate publico.",
+    "immediateImpact": 1,
+    "ruleChange": null,
+    "rarity": "uncommon",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_025",
+    "name": "Protesta Sectorial",
+    "description": "Un colectivo pequeño pero ruidoso bloquea la agenda.",
+    "immediateImpact": -1,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "social",
+      "duration": 1
+    },
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_026",
+    "name": "Filtracion de Barometro",
+    "description": "Los datos salen antes de tiempo y todos los reinterpretan.",
+    "immediateImpact": -1,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_027",
+    "name": "Milagro Parlamentario",
+    "description": "Una votacion imposible sale adelante por un error rival.",
+    "immediateImpact": 4,
+    "ruleChange": null,
+    "rarity": "legendary",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_028",
+    "name": "Crisis de Gabinete",
+    "description": "Dos ministros se contradicen y el relato se desordena.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_029",
+    "name": "Acuerdo con Bruselas",
+    "description": "La Comision desbloquea fondos y rebaja la presion.",
+    "immediateImpact": 3,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_030",
+    "name": "Apagon Administrativo",
+    "description": "Un fallo digital detiene tramites y enfada a la ciudadania.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "freeze_turns",
+      "target": "all",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_031",
+    "name": "DANA Histórica",
+    "description": "Lluvias extremas arrasan barrios enteros y exigen respuesta inmediata.",
+    "immediateImpact": -4,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "social",
+      "duration": 2
+    },
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_032",
+    "name": "Megaincendio Forestal",
+    "description": "El humo cubre el pais y la gestion climatica queda en primer plano.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_033",
+    "name": "Ola de Calor Mortal",
+    "description": "Hospitales y servicios sociales quedan bajo presion.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "social",
+      "duration": 2
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_034",
+    "name": "Sequía de Tres Años",
+    "description": "El campo se levanta y cada litro de agua se convierte en politica.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "economy",
+      "duration": 2
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_035",
+    "name": "Temporal de Nieve",
+    "description": "Carreteras cortadas, colegios cerrados y ministros atrapados.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "freeze_turns",
+      "target": "all",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_036",
+    "name": "Terremoto en el Mediterráneo",
+    "description": "La emergencia exige ayuda exterior y gestion sin descanso.",
+    "immediateImpact": -4,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "economy",
+      "duration": 1
+    },
+    "rarity": "legendary",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_037",
+    "name": "Atentado Terrorista",
+    "description": "El pais entra en shock y toda la agenda se detiene.",
+    "immediateImpact": -5,
+    "ruleChange": {
+      "type": "freeze_turns",
+      "target": "all",
+      "duration": 1
+    },
+    "rarity": "legendary",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_038",
+    "name": "Alerta Yihadista",
+    "description": "Interior eleva el nivel de amenaza y los medios giran a seguridad.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_039",
+    "name": "Ciberataque a Hospitales",
+    "description": "Sistemas caidos, citas canceladas y titulares implacables.",
+    "immediateImpact": -4,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "social",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_040",
+    "name": "Hackeo Electoral",
+    "description": "Aparecen datos sensibles y nadie sabe quien esta detras.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "justice",
+      "duration": 2
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_041",
+    "name": "Mundial de Fútbol",
+    "description": "Durante unas semanas el pais discute alineaciones en vez de decretos.",
+    "immediateImpact": 2,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_042",
+    "name": "España Gana el Mundial",
+    "description": "La euforia colectiva tapa casi cualquier mala noticia.",
+    "immediateImpact": 5,
+    "ruleChange": null,
+    "rarity": "legendary",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_043",
+    "name": "Eurovisión Histórico",
+    "description": "Una actuacion inesperada convierte el orgullo pop en politica nacional.",
+    "immediateImpact": 3,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_044",
+    "name": "Eurovisión: Cero Puntos",
+    "description": "El ridiculo musical se transforma en metafora del gobierno.",
+    "immediateImpact": -2,
+    "ruleChange": null,
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_045",
+    "name": "Final de Champions",
+    "description": "La actualidad queda secuestrada por una noche de futbol europeo.",
+    "immediateImpact": 1,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_046",
+    "name": "Juegos Olímpicos",
+    "description": "Medallas, himnos y un respiro raro para el gobierno.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_047",
+    "name": "Boicot Cultural",
+    "description": "Artistas y festivales convierten una ley en batalla simbolica.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_048",
+    "name": "Gira Mundial de una Superestrella",
+    "description": "El turismo se dispara y todos quieren salir en la foto.",
+    "immediateImpact": 1,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_049",
+    "name": "Crisis del Petróleo",
+    "description": "El precio del combustible incendia transportes y hogares.",
+    "immediateImpact": -4,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "economy",
+      "duration": 2
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_050",
+    "name": "Guerra Comercial Global",
+    "description": "Aranceles cruzados complican cada cifra economica.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "economy",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_051",
+    "name": "Caída de Wall Street",
+    "description": "Los mercados tiemblan y la oposicion pide explicaciones locales.",
+    "immediateImpact": -4,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "economy",
+      "duration": 2
+    },
+    "rarity": "legendary",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_052",
+    "name": "Boom de Inversion Exterior",
+    "description": "Una multinacional anuncia empleo y titulares favorables.",
+    "immediateImpact": 3,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_053",
+    "name": "Pandemia Emergente",
+    "description": "Un brote exterior amenaza con volver a cerrar el pais.",
+    "immediateImpact": -5,
+    "ruleChange": {
+      "type": "freeze_turns",
+      "target": "all",
+      "duration": 1
+    },
+    "rarity": "legendary",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_054",
+    "name": "Huelga Sanitaria",
+    "description": "Medicos y enfermeras toman la calle con batas y pancartas.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "social",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_055",
+    "name": "Colapso de Cercanías",
+    "description": "Miles de retrasos convierten el transporte en tema nacional.",
+    "immediateImpact": -2,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_056",
+    "name": "Trenes Nuevos Funcionan",
+    "description": "Una inauguracion sale bien, que ya es noticia.",
+    "immediateImpact": 1,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_057",
+    "name": "Fuga de Cerebros",
+    "description": "Jovenes investigadores explican por que se van del pais.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "social",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_058",
+    "name": "Premio Nobel Nacional",
+    "description": "Un logro cientifico da una alegria institucional inesperada.",
+    "immediateImpact": 3,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_059",
+    "name": "Crisis Migratoria",
+    "description": "Llegadas masivas tensionan recursos, fronteras y discursos.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "politics",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_060",
+    "name": "Acuerdo Migratorio Europeo",
+    "description": "Bruselas reparte costes y el gobierno gana algo de aire.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_061",
+    "name": "Espionaje con Pegasus",
+    "description": "Telefonos pinchados, socios furiosos y preguntas imposibles.",
+    "immediateImpact": -4,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "politics",
+      "duration": 1
+    },
+    "rarity": "legendary",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_062",
+    "name": "Monarquia en Portada",
+    "description": "Un asunto de palacio contamina la agenda del Ejecutivo.",
+    "immediateImpact": -1,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_063",
+    "name": "Papa Visita el Pais",
+    "description": "Solemne, televisivo y lleno de lecturas politicas.",
+    "immediateImpact": 1,
+    "ruleChange": null,
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_064",
+    "name": "Crisis Diplomática con Vecinos",
+    "description": "Una frontera, un comunicado y demasiadas banderas.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "politics",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_065",
+    "name": "Cumbre Iberoamericana",
+    "description": "Muchos apretones de manos y una foto que ayuda al relato.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_066",
+    "name": "Dimisión Sorpresa",
+    "description": "Un alto cargo se marcha sin avisar y abre especulaciones.",
+    "immediateImpact": -2,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_067",
+    "name": "Ministro Estrella",
+    "description": "Una gestion brillante da al gobierno una cara fiable.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_068",
+    "name": "Caso de Nepotismo",
+    "description": "Un nombramiento familiar se vuelve meme y escandalo.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "common",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_069",
+    "name": "Revuelta de Funcionarios",
+    "description": "La administracion protesta desde dentro y ralentiza todo.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "freeze_turns",
+      "target": "all",
+      "duration": 1
+    },
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_070",
+    "name": "Boom de Nacimientos",
+    "description": "Una estadistica inesperada mejora el humor demografico.",
+    "immediateImpact": 1,
+    "ruleChange": null,
+    "rarity": "common",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_071",
+    "name": "Crisis de Vivienda",
+    "description": "Alquileres imposibles vuelven a llenar plazas y tertulias.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "social",
+      "duration": 2
+    },
+    "rarity": "common",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_072",
+    "name": "Burbuja Inmobiliaria Pinchada",
+    "description": "Bajan precios, sube el miedo y nadie sabe si celebrarlo.",
+    "immediateImpact": -3,
+    "ruleChange": {
+      "type": "double_cost",
+      "target": "economy",
+      "duration": 1
+    },
+    "rarity": "rare",
+    "drawWeight": 2
+  },
+  {
+    "id": "evt_073",
+    "name": "Escándalo de Influencers",
+    "description": "Una campaña institucional acaba en juicio publico digital.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "media",
+      "duration": 1
+    },
+    "rarity": "common",
+    "drawWeight": 4
+  },
+  {
+    "id": "evt_074",
+    "name": "Fenómeno Viral Patriótico",
+    "description": "Una cancion absurda une al pais durante tres dias.",
+    "immediateImpact": 2,
+    "ruleChange": null,
+    "rarity": "uncommon",
+    "drawWeight": 3
+  },
+  {
+    "id": "evt_075",
+    "name": "Informe del Banco Central",
+    "description": "Los tecnicos aguan una promesa economica demasiado bonita.",
+    "immediateImpact": -1,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "economy",
+      "duration": 1
+    },
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_076",
+    "name": "Descubrimiento de Litio",
+    "description": "Una mina estrategica promete riqueza y conflicto ambiental.",
+    "immediateImpact": 3,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_077",
+    "name": "Conflicto con Agricultores",
+    "description": "Tractores colapsan accesos y fuerzan una respuesta visible.",
+    "immediateImpact": -2,
+    "ruleChange": {
+      "type": "block_action",
+      "target": "economy",
+      "duration": 1
+    },
+    "rarity": "common",
+    "drawWeight": 5
+  },
+  {
+    "id": "evt_078",
+    "name": "Amenaza Nuclear Exterior",
+    "description": "Una potencia extranjera sacude los mercados y los telediarios.",
+    "immediateImpact": -4,
+    "ruleChange": {
+      "type": "freeze_turns",
+      "target": "all",
+      "duration": 1
+    },
+    "rarity": "legendary",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_079",
+    "name": "Tratado Climático Global",
+    "description": "Un acuerdo historico da respaldo internacional a la agenda verde.",
+    "immediateImpact": 3,
+    "ruleChange": null,
+    "rarity": "rare",
+    "drawWeight": 1
+  },
+  {
+    "id": "evt_080",
+    "name": "Milagro de Ultima Hora",
+    "description": "Una mala semana se convierte en portada favorable por puro azar.",
+    "immediateImpact": 4,
+    "ruleChange": null,
+    "rarity": "legendary",
+    "drawWeight": 1
+  }
 ]

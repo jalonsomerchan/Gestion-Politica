@@ -1,68 +1,702 @@
 [
-    {
-        "id": "act_001",
-        "name": "Rueda de Prensa",
-        "description": "Control de daños ante la prensa local.",
-        "popularityImpact": 2,
-        "turnModifier": 0,
-        "effectType": "standard",
-        "tags": [
-            "media"
-        ]
-    },
-    {
-        "id": "act_002",
-        "name": "Pacto de Legislatura",
-        "description": "Negocias apoyos a cambio de tiempo.",
-        "popularityImpact": -2,
-        "turnModifier": 3,
-        "effectType": "extension",
-        "tags": [
-            "politics"
-        ]
-    },
-    {
-        "id": "act_003",
-        "name": "Anuncio de Subvención",
-        "description": "Medida popular pero costosa a largo plazo.",
-        "popularityImpact": 3,
-        "turnModifier": -1,
-        "effectType": "populist",
-        "tags": [
-            "economy"
-        ]
-    },
-    {
-        "id": "act_004",
-        "name": "Reforma Técnica",
-        "description": "Cambios estructurales necesarios pero impopulares.",
-        "popularityImpact": -4,
-        "turnModifier": 0,
-        "effectType": "technical",
-        "tags": [
-            "economy"
-        ]
-    },
-    {
-        "id": "act_005",
-        "name": "Gira Regional",
-        "description": "Visitas pueblos para conectar con la base.",
-        "popularityImpact": 1,
-        "turnModifier": 1,
-        "effectType": "standard",
-        "tags": [
-            "media"
-        ]
-    },
-    {
-        "id": "act_006",
-        "name": "Dimisión de un Ministro",
-        "description": "Cortas cabezas para limpiar tu imagen.",
-        "popularityImpact": 2,
-        "turnModifier": 0,
-        "effectType": "drastic",
-        "tags": [
-            "politics"
-        ]
-    }
+  {
+    "id": "act_001",
+    "name": "Rueda de Prensa",
+    "description": "Control de daños ante la prensa local.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "standard",
+    "drawWeight": 6,
+    "tags": ["media"]
+  },
+  {
+    "id": "act_002",
+    "name": "Pacto de Legislatura",
+    "description": "Negocias apoyos a cambio de tiempo.",
+    "popularityImpact": -2,
+    "turnModifier": 3,
+    "effectType": "extension",
+    "drawWeight": 3,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_003",
+    "name": "Anuncio de Subvención",
+    "description": "Medida popular pero costosa a largo plazo.",
+    "popularityImpact": 3,
+    "turnModifier": -1,
+    "effectType": "populist",
+    "drawWeight": 3,
+    "tags": ["economy"]
+  },
+  {
+    "id": "act_004",
+    "name": "Reforma Técnica",
+    "description": "Cambios estructurales necesarios pero impopulares.",
+    "popularityImpact": -4,
+    "turnModifier": 0,
+    "effectType": "technical",
+    "drawWeight": 5,
+    "tags": ["economy"]
+  },
+  {
+    "id": "act_005",
+    "name": "Gira Regional",
+    "description": "Visitas pueblos para conectar con la base.",
+    "popularityImpact": 1,
+    "turnModifier": 1,
+    "effectType": "standard",
+    "drawWeight": 6,
+    "tags": ["media"]
+  },
+  {
+    "id": "act_006",
+    "name": "Dimisión de un Ministro",
+    "description": "Cortas cabezas para limpiar tu imagen.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "drastic",
+    "drawWeight": 4,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_007",
+    "name": "Plan de Vivienda",
+    "description": "Prometes alquiler asequible y obra publica visible.",
+    "popularityImpact": 3,
+    "turnModifier": -1,
+    "effectType": "populist",
+    "drawWeight": 3,
+    "tags": ["economy", "social"]
+  },
+  {
+    "id": "act_008",
+    "name": "Comisión de Investigación",
+    "description": "Ganas tiempo trasladando el foco al Parlamento.",
+    "popularityImpact": -1,
+    "turnModifier": 2,
+    "effectType": "delay",
+    "drawWeight": 4,
+    "tags": ["politics", "justice"]
+  },
+  {
+    "id": "act_009",
+    "name": "Entrevista en Prime Time",
+    "description": "Te expones ante millones con un mensaje sencillo.",
+    "popularityImpact": 2,
+    "turnModifier": -1,
+    "effectType": "media_push",
+    "drawWeight": 5,
+    "tags": ["media"]
+  },
+  {
+    "id": "act_010",
+    "name": "Recorte de Emergencia",
+    "description": "Ordenas austeridad inmediata para cuadrar cuentas.",
+    "popularityImpact": -3,
+    "turnModifier": 1,
+    "effectType": "technical",
+    "drawWeight": 5,
+    "tags": ["economy"]
+  },
+  {
+    "id": "act_011",
+    "name": "Mesa con Sindicatos",
+    "description": "Negocias paz social antes de que la calle arda.",
+    "popularityImpact": 1,
+    "turnModifier": 1,
+    "effectType": "standard",
+    "drawWeight": 5,
+    "tags": ["social", "politics"]
+  },
+  {
+    "id": "act_012",
+    "name": "Ley Relámpago",
+    "description": "Apruebas una medida vistosa con tramitacion minima.",
+    "popularityImpact": 2,
+    "turnModifier": -2,
+    "effectType": "drastic",
+    "drawWeight": 3,
+    "tags": ["politics", "justice"]
+  },
+  {
+    "id": "act_013",
+    "name": "Auditoria Externa",
+    "description": "Aceptas fiscalizacion para recuperar credibilidad.",
+    "popularityImpact": 1,
+    "turnModifier": 0,
+    "effectType": "technical",
+    "drawWeight": 6,
+    "tags": ["justice", "economy"]
+  },
+  {
+    "id": "act_014",
+    "name": "Bajada Selectiva de Impuestos",
+    "description": "Alivias a familias clave, aunque tensionas el presupuesto.",
+    "popularityImpact": 2,
+    "turnModifier": -1,
+    "effectType": "populist",
+    "drawWeight": 4,
+    "tags": ["economy"]
+  },
+  {
+    "id": "act_015",
+    "name": "Comparecencia Sobria",
+    "description": "Reconoces errores sin prometer milagros.",
+    "popularityImpact": 1,
+    "turnModifier": 0,
+    "effectType": "standard",
+    "drawWeight": 7,
+    "tags": ["media", "politics"]
+  },
+  {
+    "id": "act_016",
+    "name": "Pacto de Estado",
+    "description": "Atraes a rivales en una medida de pais.",
+    "popularityImpact": 4,
+    "turnModifier": 1,
+    "effectType": "historic",
+    "drawWeight": 1,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_017",
+    "name": "Golpe de Transparencia",
+    "description": "Publicas contratos y agendas antes de que lo pidan.",
+    "popularityImpact": 3,
+    "turnModifier": 0,
+    "effectType": "clean",
+    "drawWeight": 2,
+    "tags": ["justice", "media"]
+  },
+  {
+    "id": "act_018",
+    "name": "Paquete Anticrisis",
+    "description": "Ayudas directas, avales y una factura politica futura.",
+    "popularityImpact": 4,
+    "turnModifier": -2,
+    "effectType": "populist",
+    "drawWeight": 1,
+    "tags": ["economy", "social"]
+  },
+  {
+    "id": "act_019",
+    "name": "Silencio Estratégico",
+    "description": "Evitas alimentar el ciclo mediatico durante unas horas.",
+    "popularityImpact": 0,
+    "turnModifier": 1,
+    "effectType": "delay",
+    "drawWeight": 5,
+    "tags": ["media"]
+  },
+  {
+    "id": "act_020",
+    "name": "Reunión con Barones",
+    "description": "Calmas a los tuyos a puerta cerrada.",
+    "popularityImpact": -1,
+    "turnModifier": 2,
+    "effectType": "internal",
+    "drawWeight": 4,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_021",
+    "name": "Campaña en Redes",
+    "description": "Instalas un mensaje simple antes de que te lo disputen.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "media_push",
+    "drawWeight": 5,
+    "tags": ["media"]
+  },
+  {
+    "id": "act_022",
+    "name": "Presupuestos Sociales",
+    "description": "Compras paz social con gasto dificil de explicar.",
+    "popularityImpact": 3,
+    "turnModifier": -2,
+    "effectType": "populist",
+    "drawWeight": 2,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_023",
+    "name": "Veto Disciplinario",
+    "description": "Cierras una rebelion interna con mano dura.",
+    "popularityImpact": -2,
+    "turnModifier": 2,
+    "effectType": "drastic",
+    "drawWeight": 3,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_024",
+    "name": "Informe de Expertos",
+    "description": "Trasladas el coste de una decision a criterios tecnicos.",
+    "popularityImpact": 0,
+    "turnModifier": 1,
+    "effectType": "technical",
+    "drawWeight": 6,
+    "tags": ["economy", "justice"]
+  },
+  {
+    "id": "act_025",
+    "name": "Visita a Zona Afectada",
+    "description": "Te manchas los zapatos y recuperas algo de confianza.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "standard",
+    "drawWeight": 5,
+    "tags": ["social", "media"]
+  },
+  {
+    "id": "act_026",
+    "name": "Indulto Calculado",
+    "description": "Una decision arriesgada que compra una votacion clave.",
+    "popularityImpact": -4,
+    "turnModifier": 3,
+    "effectType": "drastic",
+    "drawWeight": 1,
+    "tags": ["justice", "politics"]
+  },
+  {
+    "id": "act_027",
+    "name": "Gran Acuerdo Europeo",
+    "description": "Llegan fondos y una fotografia que ordena el relato.",
+    "popularityImpact": 4,
+    "turnModifier": 0,
+    "effectType": "historic",
+    "drawWeight": 1,
+    "tags": ["economy", "politics"]
+  },
+  {
+    "id": "act_028",
+    "name": "Debate Monográfico",
+    "description": "Aceptas discutir la crisis durante horas para ganar aire.",
+    "popularityImpact": -1,
+    "turnModifier": 1,
+    "effectType": "delay",
+    "drawWeight": 5,
+    "tags": ["politics", "media"]
+  },
+  {
+    "id": "act_029",
+    "name": "Cese del Portavoz",
+    "description": "Cambias la voz del gobierno y prometes una etapa nueva.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "drastic",
+    "drawWeight": 3,
+    "tags": ["media", "politics"]
+  },
+  {
+    "id": "act_030",
+    "name": "Plan de Choque Sanitario",
+    "description": "Refuerzas servicios publicos con resultados inmediatos.",
+    "popularityImpact": 3,
+    "turnModifier": -1,
+    "effectType": "social",
+    "drawWeight": 2,
+    "tags": ["social"]
+  },
+  {
+    "id": "act_031",
+    "name": "Pacto con Nacionalistas",
+    "description": "Cedes competencias a cambio de una votacion clave.",
+    "popularityImpact": -2,
+    "turnModifier": 3,
+    "effectType": "extension",
+    "drawWeight": 2,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_032",
+    "name": "Pacto con Verdes",
+    "description": "Aceleras la agenda climatica y ganas apoyos urbanos.",
+    "popularityImpact": 2,
+    "turnModifier": 1,
+    "effectType": "green",
+    "drawWeight": 3,
+    "tags": ["social", "politics"]
+  },
+  {
+    "id": "act_033",
+    "name": "Acuerdo con Liberales",
+    "description": "Prometes reformas de mercado a cambio de estabilidad.",
+    "popularityImpact": 0,
+    "turnModifier": 3,
+    "effectType": "extension",
+    "drawWeight": 2,
+    "tags": ["economy", "politics"]
+  },
+  {
+    "id": "act_034",
+    "name": "Pacto con Populistas",
+    "description": "Compras una mayoria incomoda con titulares explosivos.",
+    "popularityImpact": -3,
+    "turnModifier": 4,
+    "effectType": "drastic",
+    "drawWeight": 1,
+    "tags": ["politics", "media"]
+  },
+  {
+    "id": "act_035",
+    "name": "Gabinete de Crisis Climática",
+    "description": "Centralizas decisiones ante incendios, sequia o inundaciones.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "technical",
+    "drawWeight": 3,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_036",
+    "name": "Estado de Alarma",
+    "description": "Activas poderes excepcionales y asumes todo el coste politico.",
+    "popularityImpact": -4,
+    "turnModifier": 3,
+    "effectType": "emergency",
+    "drawWeight": 1,
+    "tags": ["politics", "justice"]
+  },
+  {
+    "id": "act_037",
+    "name": "Plan Antiterrorista",
+    "description": "Refuerzas seguridad y coordinacion internacional.",
+    "popularityImpact": 1,
+    "turnModifier": 1,
+    "effectType": "security",
+    "drawWeight": 2,
+    "tags": ["justice", "politics"]
+  },
+  {
+    "id": "act_038",
+    "name": "Comparecencia de Seguridad",
+    "description": "Pides calma y das informacion sin alimentar el panico.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "media_push",
+    "drawWeight": 3,
+    "tags": ["media", "justice"]
+  },
+  {
+    "id": "act_039",
+    "name": "Luto Oficial",
+    "description": "Suspendes la agenda y buscas unidad institucional.",
+    "popularityImpact": 1,
+    "turnModifier": 1,
+    "effectType": "standard",
+    "drawWeight": 4,
+    "tags": ["politics", "media"]
+  },
+  {
+    "id": "act_040",
+    "name": "Candidatura Olímpica",
+    "description": "Vendes futuro y orgullo nacional con una apuesta arriesgada.",
+    "popularityImpact": 2,
+    "turnModifier": -1,
+    "effectType": "populist",
+    "drawWeight": 2,
+    "tags": ["media", "economy"]
+  },
+  {
+    "id": "act_041",
+    "name": "Recepción a la Selección",
+    "description": "Aprovechas una victoria deportiva sin parecer oportunista.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "standard",
+    "drawWeight": 3,
+    "tags": ["media", "social"]
+  },
+  {
+    "id": "act_042",
+    "name": "Operación Eurovision",
+    "description": "Conviertes una gala musical en diplomacia blanda.",
+    "popularityImpact": 1,
+    "turnModifier": 0,
+    "effectType": "media_push",
+    "drawWeight": 4,
+    "tags": ["media"]
+  },
+  {
+    "id": "act_043",
+    "name": "Ley de Memes",
+    "description": "Tu equipo digital responde con humor antes de que lo haga la oposicion.",
+    "popularityImpact": 2,
+    "turnModifier": -1,
+    "effectType": "media_push",
+    "drawWeight": 3,
+    "tags": ["media"]
+  },
+  {
+    "id": "act_044",
+    "name": "Comité de Desinformación",
+    "description": "Desmontas bulos, pero pareces controlar el relato.",
+    "popularityImpact": 1,
+    "turnModifier": 1,
+    "effectType": "technical",
+    "drawWeight": 3,
+    "tags": ["media", "justice"]
+  },
+  {
+    "id": "act_045",
+    "name": "Amnistía Fiscal",
+    "description": "Recaudas rapido a costa de una tormenta moral.",
+    "popularityImpact": -5,
+    "turnModifier": 4,
+    "effectType": "drastic",
+    "drawWeight": 1,
+    "tags": ["economy", "justice"]
+  },
+  {
+    "id": "act_046",
+    "name": "Tasa a Grandes Fortunas",
+    "description": "Ganas aplausos populares y una guerra empresarial.",
+    "popularityImpact": 3,
+    "turnModifier": -1,
+    "effectType": "populist",
+    "drawWeight": 2,
+    "tags": ["economy", "social"]
+  },
+  {
+    "id": "act_047",
+    "name": "Cheque Bebé",
+    "description": "Una medida simple, cara y facil de vender.",
+    "popularityImpact": 3,
+    "turnModifier": -2,
+    "effectType": "populist",
+    "drawWeight": 2,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_048",
+    "name": "Plan Sequía",
+    "description": "Llevas agua, restricciones y promesas a territorios tensos.",
+    "popularityImpact": 1,
+    "turnModifier": 1,
+    "effectType": "technical",
+    "drawWeight": 4,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_049",
+    "name": "Reconstrucción Express",
+    "description": "Aceleras obras tras un desastre con contratos urgentes.",
+    "popularityImpact": 3,
+    "turnModifier": -1,
+    "effectType": "emergency",
+    "drawWeight": 2,
+    "tags": ["economy", "social"]
+  },
+  {
+    "id": "act_050",
+    "name": "Compra de Vacunas",
+    "description": "Te adelantas a la demanda sanitaria mundial.",
+    "popularityImpact": 3,
+    "turnModifier": 0,
+    "effectType": "technical",
+    "drawWeight": 2,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_051",
+    "name": "Cumbre de Paz",
+    "description": "Te sientas con lideres internacionales y pareces estadista.",
+    "popularityImpact": 3,
+    "turnModifier": 1,
+    "effectType": "historic",
+    "drawWeight": 1,
+    "tags": ["politics", "media"]
+  },
+  {
+    "id": "act_052",
+    "name": "Mediación Internacional",
+    "description": "Ofreces el pais como sede neutral de una negociacion global.",
+    "popularityImpact": 2,
+    "turnModifier": 1,
+    "effectType": "historic",
+    "drawWeight": 2,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_053",
+    "name": "Reforma Constitucional",
+    "description": "Abres una caja enorme para ganar una foto historica.",
+    "popularityImpact": 4,
+    "turnModifier": -3,
+    "effectType": "historic",
+    "drawWeight": 1,
+    "tags": ["politics", "justice"]
+  },
+  {
+    "id": "act_054",
+    "name": "Disolución Anticipada",
+    "description": "Amenazas con elecciones para disciplinar a tus socios.",
+    "popularityImpact": -2,
+    "turnModifier": 2,
+    "effectType": "drastic",
+    "drawWeight": 2,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_055",
+    "name": "Gobierno de Concentración",
+    "description": "Invitas a la oposicion a compartir coste y responsabilidad.",
+    "popularityImpact": 1,
+    "turnModifier": 4,
+    "effectType": "historic",
+    "drawWeight": 1,
+    "tags": ["politics"]
+  },
+  {
+    "id": "act_056",
+    "name": "Comisión de Sabios",
+    "description": "Un grupo solemne gana tiempo con informes y tecnicismos.",
+    "popularityImpact": 0,
+    "turnModifier": 2,
+    "effectType": "delay",
+    "drawWeight": 4,
+    "tags": ["justice", "politics"]
+  },
+  {
+    "id": "act_057",
+    "name": "Foto con Alcaldes",
+    "description": "Bajas el conflicto a lo local y llenas la agenda de territorio.",
+    "popularityImpact": 1,
+    "turnModifier": 1,
+    "effectType": "standard",
+    "drawWeight": 6,
+    "tags": ["media", "politics"]
+  },
+  {
+    "id": "act_058",
+    "name": "Pacto Rural",
+    "description": "Prometes transporte, conectividad y medicos para la España vaciada.",
+    "popularityImpact": 2,
+    "turnModifier": 0,
+    "effectType": "standard",
+    "drawWeight": 4,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_059",
+    "name": "Blindaje de Pensiones",
+    "description": "Proteges a un bloque electoral enorme y tensionas cuentas.",
+    "popularityImpact": 3,
+    "turnModifier": -2,
+    "effectType": "populist",
+    "drawWeight": 2,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_060",
+    "name": "Independencia Energética",
+    "description": "Aceleras renovables y compras tiempo ante crisis exteriores.",
+    "popularityImpact": 2,
+    "turnModifier": 1,
+    "effectType": "technical",
+    "drawWeight": 2,
+    "tags": ["economy"]
+  },
+  {
+    "id": "act_061",
+    "name": "Subida del Salario Mínimo",
+    "description": "Medida muy vendible con empresarios en pie de guerra.",
+    "popularityImpact": 3,
+    "turnModifier": -1,
+    "effectType": "populist",
+    "drawWeight": 3,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_062",
+    "name": "Congelación de Alquileres",
+    "description": "Apagas la calle mientras abres otro frente juridico.",
+    "popularityImpact": 3,
+    "turnModifier": -2,
+    "effectType": "populist",
+    "drawWeight": 2,
+    "tags": ["social", "justice"]
+  },
+  {
+    "id": "act_063",
+    "name": "Rescate Bancario Silencioso",
+    "description": "Evitas un colapso financiero y rezas para que no se note.",
+    "popularityImpact": -5,
+    "turnModifier": 4,
+    "effectType": "emergency",
+    "drawWeight": 1,
+    "tags": ["economy"]
+  },
+  {
+    "id": "act_064",
+    "name": "Audiencia con la Corona",
+    "description": "Buscas solemnidad institucional para cerrar filas.",
+    "popularityImpact": 1,
+    "turnModifier": 0,
+    "effectType": "standard",
+    "drawWeight": 3,
+    "tags": ["politics", "media"]
+  },
+  {
+    "id": "act_065",
+    "name": "Festival de Unidad Nacional",
+    "description": "Musica, banderas y una narrativa comun durante una noche.",
+    "popularityImpact": 2,
+    "turnModifier": -1,
+    "effectType": "media_push",
+    "drawWeight": 2,
+    "tags": ["media", "social"]
+  },
+  {
+    "id": "act_066",
+    "name": "Plan Antiincendios",
+    "description": "Refuerzas brigadas antes de que el verano te devore.",
+    "popularityImpact": 1,
+    "turnModifier": 1,
+    "effectType": "technical",
+    "drawWeight": 4,
+    "tags": ["social", "economy"]
+  },
+  {
+    "id": "act_067",
+    "name": "Macroplan de Infraestructuras",
+    "description": "Anuncias trenes, puertos y carreteras que tardaran años.",
+    "popularityImpact": 2,
+    "turnModifier": -1,
+    "effectType": "populist",
+    "drawWeight": 3,
+    "tags": ["economy", "media"]
+  },
+  {
+    "id": "act_068",
+    "name": "Cierre de Fronteras Temporal",
+    "description": "Respuesta dura a una crisis exterior con coste reputacional.",
+    "popularityImpact": -1,
+    "turnModifier": 2,
+    "effectType": "security",
+    "drawWeight": 2,
+    "tags": ["justice", "politics"]
+  },
+  {
+    "id": "act_069",
+    "name": "Perdón Público",
+    "description": "Aceptas culpa sin tecnicismos y sorprendes a todos.",
+    "popularityImpact": 3,
+    "turnModifier": 0,
+    "effectType": "media_push",
+    "drawWeight": 2,
+    "tags": ["media", "politics"]
+  },
+  {
+    "id": "act_070",
+    "name": "As en la Manga",
+    "description": "Una negociacion secreta resuelve justo lo que parecia imposible.",
+    "popularityImpact": 5,
+    "turnModifier": 1,
+    "effectType": "legendary",
+    "drawWeight": 1,
+    "tags": ["politics", "media"]
+  }
 ]
