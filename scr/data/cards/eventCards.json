@@ -1,0 +1,62 @@
+[
+    {
+        "id": "evt_001",
+        "name": "Crisis de los Precios",
+        "description": "La inflación dispara el descontento social.",
+        "immediateImpact": -3,
+        "ruleChange": null,
+        "rarity": "common"
+    },
+    {
+        "id": "evt_002",
+        "name": "Semana de la Unidad",
+        "description": "Un consenso nacional mejora el clima político.",
+        "immediateImpact": 2,
+        "ruleChange": null,
+        "rarity": "rare"
+    },
+    {
+        "id": "evt_003",
+        "name": "Filtración en Redes",
+        "description": "Un audio comprometedor circula en internet.",
+        "immediateImpact": -2,
+        "ruleChange": {
+            "type": "block_action",
+            "target": "media",
+            "duration": 1
+        },
+        "rarity": "uncommon"
+    },
+    {
+        "id": "evt_004",
+        "name": "Cierre de Presupuestos",
+        "description": "Hay que apretarse el cinturón.",
+        "immediateImpact": -1,
+        "ruleChange": {
+            "type": "double_cost",
+            "target": "economy",
+            "duration": 2
+        },
+        "rarity": "uncommon"
+    },
+    {
+        "id": "evt_005",
+        "name": "Evento Internacional",
+        "description": "Una cumbre exitosa te pone en el foco mundial.",
+        "immediateImpact": 3,
+        "ruleChange": null,
+        "rarity": "rare"
+    },
+    {
+        "id": "evt_006",
+        "name": "Huelga General",
+        "description": "Todo se paraliza, la gestión es imposible.",
+        "immediateImpact": -4,
+        "ruleChange": {
+            "type": "freeze_turns",
+            "target": "all",
+            "duration": 1
+        },
+        "rarity": "rare"
+    }
+]

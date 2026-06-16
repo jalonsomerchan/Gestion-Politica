@@ -1,0 +1,68 @@
+[
+    {
+        "id": "act_001",
+        "name": "Rueda de Prensa",
+        "description": "Control de daños ante la prensa local.",
+        "popularityImpact": 2,
+        "turnModifier": 0,
+        "effectType": "standard",
+        "tags": [
+            "media"
+        ]
+    },
+    {
+        "id": "act_002",
+        "name": "Pacto de Legislatura",
+        "description": "Negocias apoyos a cambio de tiempo.",
+        "popularityImpact": -2,
+        "turnModifier": 3,
+        "effectType": "extension",
+        "tags": [
+            "politics"
+        ]
+    },
+    {
+        "id": "act_003",
+        "name": "Anuncio de Subvención",
+        "description": "Medida popular pero costosa a largo plazo.",
+        "popularityImpact": 3,
+        "turnModifier": -1,
+        "effectType": "populist",
+        "tags": [
+            "economy"
+        ]
+    },
+    {
+        "id": "act_004",
+        "name": "Reforma Técnica",
+        "description": "Cambios estructurales necesarios pero impopulares.",
+        "popularityImpact": -4,
+        "turnModifier": 0,
+        "effectType": "technical",
+        "tags": [
+            "economy"
+        ]
+    },
+    {
+        "id": "act_005",
+        "name": "Gira Regional",
+        "description": "Visitas pueblos para conectar con la base.",
+        "popularityImpact": 1,
+        "turnModifier": 1,
+        "effectType": "standard",
+        "tags": [
+            "media"
+        ]
+    },
+    {
+        "id": "act_006",
+        "name": "Dimisión de un Ministro",
+        "description": "Cortas cabezas para limpiar tu imagen.",
+        "popularityImpact": 2,
+        "turnModifier": 0,
+        "effectType": "drastic",
+        "tags": [
+            "politics"
+        ]
+    }
+]
